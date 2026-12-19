@@ -1,0 +1,60 @@
+// Replace palette values here. Components use semantic tokens only.
+.app {
+  --bg: #f8f8f5;
+  --paper: #fff;
+  --ink: #232a34;
+  --muted: #65707e;
+  --line: #e4e5e4;
+  --track: #eceeef;
+  --accent: #c84436;
+  --tint: #fff0eb;
+  --sky: #ffecdc;
+  --sky-end: #ffdbc2;
+  --success: #167151;
+  --error: #be3037;
+  --on-accent: white;
+  --shadow: 0 3px 6px #32374706, 0 1px 2px #32374704;
+  --radius: 20px;
+  --gap: clamp(14px, 2vw, 22px);
+  --pad: clamp(18px, 3vw, 30px);
+  --red: #d95146;
+  --blue: #4776bf;
+  --green: #30856b;
+  --violet: #8460b5;
+  color-scheme: light;
+  .sun { display: none; }
+}
+
+@mixin dark {
+  color-scheme: dark;
+  --bg: #161b24;
+  --paper: #212936;
+  --ink: #f4f4f6;
+  --muted: #b4bfcd;
+  --line: #394351;
+  --track: #414a57;
+  --accent: #ff9581;
+  --tint: #473235;
+  --sky: #302e39;
+  --sky-end: #754943;
+  --success: #72d9a3;
+  --error: #ff9091;
+  --on-accent: #241b1a;
+  --red: #ff968a;
+  --blue: #91baff;
+  --green: #84d6b8;
+  --violet: #cbacff;
+  .landscape { filter: brightness(.74) saturate(.8); }
+  .moon { display: none; }
+  .sun { display: block; }
+}
+
+.app[data-theme='dark'] { @include dark; }
+@media (prefers-color-scheme: dark) {
+  .app[data-theme='system'] { @include dark; }
+}
+
+.hiragana { --deck: var(--red); }
+.katakana { --deck: var(--blue); }
+.kanji { --deck: var(--green); }
+.vocabulary { --deck: var(--violet); }

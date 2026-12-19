@@ -1,0 +1,55 @@
+import { useState } from 'react'
+import type { Category, Session } from './types/learning'
+import { record, useProgress } from './utils/progress'
+import { Home, Icon, Navbar, ProfilePicker, type Page } from './components/home'
+import { ModeSelection } from './components/mode_selection'
+import { Flashcards, Quiz } from './components/session'
+import { Scoreboard, Settings } from './components/dashboard'
+import { categories } from './utils/decks'
+
+// Coordinate navigation and pass the active learner to each screen.
+export default function App() {
+  const { store, user, warning, save, update } = useProgress()
+  const [page, setPage] = useState<Page>('Home')
+  const [category, setCategory] = useState<Category>('hiragana')
+  const [session, setSession] = useState<Session>()
+  const [profiles, setProfiles] = useState(false)
+
+  // Leave the current activity without losing submitted answers.
+  function navigate(next: Page) {
+    setSession(undefined)
+    setPage(next)
+    window.scrollTo(0, 0)
+  }
+
+  // Toggle the effective theme while retaining System in settings.
+  function toggleTheme() {
+    const theme = user.settings.theme
+    const dark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+    update({ ...user, settings: { ...user.settings, theme: dark ? 'light' : 'dark' } })
+  }
+
+  const props = { user, session: session!, exit: () => navigate('Practice'),
+    review: (event: Parameters<typeof record>[2]) => update(record(user, category, event)) }
+
+  return <div className="app" data-theme={user.settings.theme}>
+    <header><div className="container toolbar">
+      <button className="brand" onClick={() => navigate('Home')}><img src="/favicon.svg" alt="" />Kotoba</button>
+      <Navbar page={page} navigate={navigate} />
+      <button className="circle" aria-label="Toggle theme" onClick={toggleTheme}><Icon name="moon"/><Icon name="sun"/></button>
+    </div></header>
+    <main className="container">
+      {warning && <p role="alert">{warning}</p>}
+      {page === 'Home' && <Home user={user} profiles={() => setProfiles(true)}
+        choose={key => { setCategory(key); navigate('Practice') }} />}
+      {page === 'Practice' && (session
+        ? session.questions ? <Quiz {...props}/> : <Flashcards {...props}/>
+        : <ModeSelection key={category} category={category} categories={categories} user={user}
+          choose={setCategory} start={next => { setSession(next); window.scrollTo(0,0) }} />)}
+      {page === 'Scoreboard' && <Scoreboard user={user}/>}
+      {page === 'Settings' && <Settings {...{ store, user, update, save }} profiles={() => setProfiles(true)}/>}
+    </main>
+    {profiles && <ProfilePicker store={store} close={() => setProfiles(false)}
+      select={next => { save(next); setProfiles(false) }} />}
+  </div>
+}

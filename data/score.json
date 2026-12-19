@@ -1,0 +1,13 @@
+{
+  "users": [{
+    "id": "user_001",
+    "username": "Learner",
+    "totalScore": 0,
+    "currentStreak": 0,
+    "longestStreak": 0,
+    "lastActiveDate": null,
+    "correctAnswers": 0,
+    "incorrectAnswers": 0,
+    "categoryScores": { "hiragana": 0, "katakana": 0, "kanji": 0, "vocabulary": 0 }
+  }]
+}
