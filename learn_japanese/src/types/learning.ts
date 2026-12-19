@@ -11,6 +11,8 @@ export interface Kana extends BaseEntry { type: string }
 export interface Vocabulary extends BaseEntry { english: string }
 export interface Kanji extends Vocabulary { source: string }
 export type Entry = Kana | Kanji | Vocabulary
+export type Decks = Record<Category, Entry[]>
+export type EditableDeck = 'vocabulary' | 'kanji'
 export type Field = keyof BaseEntry | 'english'
 
 export interface Choice { text: string; hint?: string }

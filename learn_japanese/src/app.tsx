@@ -6,12 +6,14 @@ import { ModeSelection } from './components/mode_selection'
 import { Flashcards, Quiz } from './components/session'
 import { Scoreboard, Settings } from './components/dashboard'
 import { categories } from './utils/decks'
+import { useDecks } from './utils/deck_files'
 
 const themeIcons = { day: 'fa-sun', dusk: 'fa-mountain-sun', night: 'fa-moon' }
 
 // Coordinate navigation and pass the active learner to each screen.
 export default function App() {
   const { store, user, warning, save, update } = useProgress()
+  const { decks, replaceDeck } = useDecks()
   const [page, setPage] = useState<Page>('Home')
   const [category, setCategory] = useState<Category>('hiragana')
   const [session, setSession] = useState<Session>()
@@ -46,14 +48,14 @@ export default function App() {
     </div></header>
     <main className="container">
       {warning && <p role="alert">{warning}</p>}
-      {page === 'Home' && <Home user={user} profiles={() => setProfiles(true)}
+      {page === 'Home' && <Home user={user} decks={decks} profiles={() => setProfiles(true)}
         choose={key => { setCategory(key); navigate('Practice') }} />}
       {page === 'Practice' && (session
         ? session.questions ? <Quiz {...props}/> : <Flashcards {...props}/>
-        : <ModeSelection key={category} category={category} categories={categories} user={user}
+        : <ModeSelection key={category} category={category} categories={categories} user={user} decks={decks}
           choose={setCategory} start={next => { setSession(next); window.scrollTo(0,0) }} />)}
-      {page === 'Scoreboard' && <Scoreboard user={user}/>}
-      {page === 'Settings' && <Settings {...{ store, user, update, save }} profiles={() => setProfiles(true)}/>}
+      {page === 'Scoreboard' && <Scoreboard user={user} decks={decks}/>}
+      {page === 'Settings' && <Settings {...{ store, user, update, save, decks, replaceDeck }} profiles={() => setProfiles(true)}/>}
     </main>
     {profiles && <ProfilePicker store={store} close={() => setProfiles(false)}
       select={next => { save(next); setProfiles(false) }} />}

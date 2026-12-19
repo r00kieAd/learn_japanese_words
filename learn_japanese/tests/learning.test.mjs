@@ -1,11 +1,96 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { after, test } from 'node:test'
 import { createServer } from 'vite'
 
 const server = await createServer({ cacheDir: 'node_modules/.vite-tests', server: { middlewareMode: true, hmr: false }, appType: 'custom' })
 after(() => server.close())
-const { decks, directions, makeQuiz } = await server.ssrLoadModule('/src/utils/decks.ts')
+const { decks, directions, makeQuiz, learned } = await server.ssrLoadModule('/src/utils/decks.ts')
+const { parseDeck, loadDeck } = await server.ssrLoadModule('/src/utils/deck_files.ts')
 const { newUser, record, parseStore, streak } = await server.ssrLoadModule('/src/utils/progress.ts')
+const { greeting } = await server.ssrLoadModule('/src/utils/greeting.ts')
+
+// A bad row anywhere must reject the entire file, even after valid cards.
+test('strict deck schemas and field types', () => {
+  for (const category of ['kanji', 'vocabulary']) {
+    const [first, second] = decks[category]
+    for (const field of Object.keys(second)) {
+      for (const value of [null, false, 5, [], {}, undefined, ' ']) {
+        assert.throws(() => parseDeck(JSON.stringify([first, { ...second, [field]: value }]), category),
+          new RegExp('Card 2.*' + field))
+      }
+    }
+    for (const extra of [{ type: 'basic' }, { englishMeaning: 'word' }, { reading: 'abc' }, { romaji: 'あ' }]) {
+      assert.throws(() => parseDeck(JSON.stringify([first, { ...second, ...extra }]), category), /Card 2/)
+    }
+  }
+})
+
+// Distinguish the supported initial scores from incomplete profile backups.
+test('strict progress schemas and nested records', () => {
+  const seed = readFileSync(new URL('../../data/score.json', import.meta.url), 'utf8')
+  assert.equal(parseStore(seed).active, JSON.parse(seed).users[0].id)
+  const user = newUser('A')
+  const other = newUser('B')
+  const backup = { active: user.id, users: [user] }
+  for (const invalid of [
+    { users: [{ id: 'test', username: 'Test' }] }, { users: [user] },
+    { ...backup, active: null }, { ...backup, extra: true }, { ...backup, users: [user, user] },
+  ]) assert.throws(() => parseStore(JSON.stringify(invalid)))
+  for (const invalid of [
+    { totalScore: '10' }, { settings: { ...other.settings, hints: 1 } },
+    { settings: { ...other.settings, length: '10' } }, { marks: { unknown: 'learned' } },
+    { categoryScores: { ...other.categoryScores, extra: 0 } }, { activity: { '2026-02-30': 1 } },
+    { quizzes: [{ date: '2026-01-01', category: 'kanji', total: 10, correct: 11 }] },
+    { quizzes: [{ date: '2026-01-01', category: 'kanji', total: 10, correct: 5, extra: true }] },
+  ]) {
+    const raw = JSON.stringify({ ...backup, users: [user, { ...other, ...invalid }] })
+    assert.throws(() => parseStore(raw), /users\[1\]/)
+  }
+})
+
+// Check both real deck formats and reject invalid or mismatched files.
+test('vocabulary and kanji JSON round trips', () => {
+  for (const category of ['vocabulary', 'kanji']) {
+    const cards = decks[category]
+    assert.deepEqual(parseDeck(JSON.stringify(cards), category), cards)
+    const other = category === 'kanji' ? 'vocabulary' : 'kanji'
+    assert.throws(() => parseDeck(JSON.stringify(cards), other))
+    for (const invalid of [[], {}, [null], [cards[0], cards[0]], [cards[0], { ...cards[1], reading: ' ' }]]) {
+      assert.throws(() => parseDeck(JSON.stringify(invalid), category))
+    }
+    assert.throws(() => parseDeck('{', category))
+  }
+})
+
+// Simulate a reload with one saved deck and one damaged storage entry.
+test('saved decks load independently for quizzes and existing card marks', t => {
+  const before = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+  t.after(() => {
+    if (before) Object.defineProperty(globalThis, 'localStorage', before)
+    else delete globalThis.localStorage
+  })
+  const cards = decks.vocabulary.slice(0, 5)
+  const files = new Map([['kotoba.vocabulary.v1', JSON.stringify(cards)], ['kotoba.kanji.v1', '{']])
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
+    getItem: key => files.get(key) ?? null,
+  } })
+  const vocabulary = loadDeck('vocabulary')
+  assert.deepEqual(vocabulary, cards)
+  assert.equal(loadDeck('kanji'), decks.kanji)
+  assert.equal(makeQuiz(vocabulary, ['japanese', 'english'], 10).length, cards.length)
+  const user = record(newUser('A'), 'vocabulary', { card: cards[0], correct: true })
+  assert.equal(learned(user, 'vocabulary', { ...decks, vocabulary }), 1)
+  files.clear()
+  assert.equal(loadDeck('vocabulary'), decks.vocabulary)
+})
+
+// Check both sides of each greeting boundary, including midnight.
+test('Japanese greetings and romaji follow local time', () => {
+  for (const hour of [5, 11]) assert.deepEqual(greeting(hour), { japanese: 'おはよう', romaji: 'Ohayou' })
+  for (const hour of [12, 16]) assert.deepEqual(greeting(hour), { japanese: 'こんにちは', romaji: 'Konnichiwa' })
+  for (const hour of [17, 20, 21, 23, 0, 4]) assert.deepEqual(greeting(hour), { japanese: 'こんばんは', romaji: 'Konbanwa' })
+})
 
 // Exercise every direction using the actual JSON data.
 test('quiz choices are distinct and alternate readings cannot be marked wrong', () => {

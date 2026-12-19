@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Category, Profile, Store } from '../types/learning'
-import { categories, decks, learned, names, symbols } from '../utils/decks'
+import type { Category, Decks, Profile, Store } from '../types/learning'
+import { categories, learned, names, symbols } from '../utils/decks'
 import { day, newUser, streak } from '../utils/progress'
+import { greeting } from '../utils/greeting'
 import landscape from '../assets/fuji.svg'
 
 const pages = ['Home', 'Practice', 'Scoreboard', 'Settings'] as const
@@ -42,14 +43,42 @@ export function Week({ user }: { user: Profile }) {
 }
 
 // Present the learner summary and all four decks.
-export function Home({ user, choose, profiles }: { user: Profile; choose: (key: Category) => void; profiles: () => void }) {
+export function Home({ user, decks, choose, profiles }: {
+  user: Profile
+  decks: Decks
+  choose: (key: Category) => void
+  profiles: () => void
+}) {
   const days = streak(user)
+  const [hour, setHour] = useState(() => new Date().getHours())
+  const { japanese, romaji } = greeting(hour)
+
+  // Refresh at the next local hour and when returning to the tab.
+  useEffect(() => {
+    const now = new Date()
+    const next = new Date(now)
+    next.setHours(now.getHours() + 1, 0, 0, 0)
+    const refresh = () => setHour(new Date().getHours())
+    const timer = window.setTimeout(refresh, next.getTime() - now.getTime())
+    window.addEventListener('focus', refresh)
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('focus', refresh)
+    }
+  }, [hour])
+
   return <>
     <section className="hero">
       <img className="landscape" src={landscape} alt=""/>
-      <button className="profile" onClick={profiles} aria-label={'Switch profile, ' + user.username}>
+      <button className="profile" onClick={profiles} aria-label={japanese + ' (' + romaji + '). Switch profile, ' + user.username}>
         <img src="/avatar.svg" alt=""/>
-        <span>Welcome back,<strong>{user.username}<Icon name="down"/></strong></span>
+        <span>
+          <span className="greeting">
+            <span lang="ja">{japanese}</span>
+            <span lang="ja-Latn">{romaji}</span>
+          </span>
+          <strong>{user.username}<Icon name="down"/></strong>
+        </span>
       </button>
       <div className="stats">
         <span><Icon name="flame"/>{days} day streak</span>
@@ -64,7 +93,7 @@ export function Home({ user, choose, profiles }: { user: Profile; choose: (key: 
         <div className="details">
           <div className="row"><h2>{names[key]}</h2><Icon name="right"/></div>
           <small>{decks[key].length} {key === 'vocabulary' ? 'words' : 'characters'}</small>
-          <Progress value={learned(user,key)} total={decks[key].length}/>
+          <Progress value={learned(user,key,decks)} total={decks[key].length}/>
         </div>
       </button>)}</div>
     <Week user={user}/>
@@ -86,7 +115,12 @@ export function ProfilePicker({ store, close, select }: { store: Store; close: (
   }
 
   return <dialog ref={dialog} onCancel={close} aria-label="Profiles">
-    <div className="row"><h2>Profiles</h2><button className="circle" onClick={close} aria-label="Close">×</button></div>
+    <div className="row">
+      <h2>Profiles</h2>
+      <button className="close-profile" onClick={close} aria-label="Close">
+        <i className="fa-solid fa-circle-xmark" aria-hidden="true" />
+      </button>
+    </div>
     {store.users.map(u => <button className="line" key={u.id} onClick={() => select({ ...store, active: u.id })}>
       {u.username}{u.id === store.active && <Icon name="check"/>}</button>)}
     <form className="stack" onSubmit={e => { e.preventDefault(); create() }}>

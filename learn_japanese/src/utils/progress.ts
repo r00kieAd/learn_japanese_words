@@ -3,6 +3,8 @@ import { flushSync } from 'react-dom'
 import seed from '../../../data/score.json'
 import type { Category, Profile, Review, Store } from '../types/learning'
 import { cardKey, categories } from './decks'
+import { downloadJson } from './deck_files'
+import { checkObject, checkText } from './json_validation'
 
 const storageKey = 'kotoba.progress.v1'
 export const lengths = [10, 20, 30]
@@ -54,56 +56,96 @@ export function record(user: Profile, category: Category, review: Review, now = 
   }
 }
 
-// Check object shapes before reading untrusted progress files.
-function object(value: unknown): value is Record<string, unknown> {
-  return !!value && typeof value === 'object' && !Array.isArray(value)
+// Require whole, nonnegative counters and identify the field that failed.
+function checkCount(value: unknown, path: string): asserts value is number {
+  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0) {
+    throw Error(path + ' must be a nonnegative integer.')
+  }
 }
 
-// Reject negative, fractional and missing counters.
-function count(value: unknown): value is number {
-  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
+// Reject impossible dates as well as dates in the wrong format.
+function checkDate(value: unknown, path: string) {
+  if (typeof value !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(value) ||
+      !Number.isFinite(Date.parse(value)) || !new Date(value).toISOString().startsWith(value)) {
+    throw Error(path + ' must be a valid YYYY-MM-DD date.')
+  }
 }
 
-// Require calendar dates in the same format used by activity tracking.
-function dateKey(value: unknown) {
-  return typeof value === 'string' && /^\d{4}-\d\d-\d\d$/.test(value) &&
-    Number.isFinite(Date.parse(value)) && new Date(value).toISOString().startsWith(value)
+const counters = ['totalScore', 'currentStreak', 'longestStreak', 'correctAnswers', 'incorrectAnswers']
+const scoreFields = ['id', 'username', ...counters, 'lastActiveDate', 'categoryScores']
+const profileFields = [...scoreFields, 'settings', 'marks', 'activity', 'quizzes']
+
+// Check the complete profile, including each nested record, before applying it.
+function checkProfile(user: unknown, path: string): asserts user is Profile {
+  checkObject(user, path, profileFields)
+  checkText(user.id, path + '.id')
+  checkText(user.username, path + '.username')
+  for (const key of counters) checkCount(user[key], path + '.' + key)
+  if (user.lastActiveDate !== null) checkDate(user.lastActiveDate, path + '.lastActiveDate')
+
+  const { categoryScores, settings, marks, activity, quizzes } = user
+  checkObject(categoryScores, path + '.categoryScores', categories)
+  for (const key of categories) checkCount(categoryScores[key], path + '.categoryScores.' + key)
+
+  checkObject(settings, path + '.settings', ['theme', 'length', 'sound', 'romaji', 'hints'])
+  if (settings.theme === 'light') settings.theme = 'day'
+  if (settings.theme === 'dark') settings.theme = 'night'
+  if (settings.theme === 'system') settings.theme = preferredTheme()
+  if (!themes.some(theme => theme === settings.theme)) throw Error(path + '.settings.theme is invalid.')
+  if (!lengths.some(n => n === settings.length)) throw Error(path + '.settings.length must be 10, 20 or 30.')
+  for (const key of ['sound', 'romaji', 'hints']) {
+    if (typeof settings[key] !== 'boolean') throw Error(path + '.settings.' + key + ' must be true or false.')
+  }
+
+  checkObject(marks, path + '.marks')
+  for (const [key, mark] of Object.entries(marks)) {
+    const separator = key.indexOf(':')
+    if (separator < 1 || !categories.some(c => c === key.slice(0, separator)) || !key.slice(separator + 1).trim()) {
+      throw Error(path + '.marks contains an invalid card key: ' + key + '.')
+    }
+    if (mark !== 'learned' && mark !== 'revision') throw Error(path + '.marks.' + key + ' has an invalid status.')
+  }
+
+  checkObject(activity, path + '.activity')
+  for (const [date, actions] of Object.entries(activity)) {
+    checkDate(date, path + '.activity key ' + date)
+    checkCount(actions, path + '.activity.' + date)
+  }
+
+  if (!Array.isArray(quizzes)) throw Error(path + '.quizzes must be an array.')
+  quizzes.forEach((quiz: unknown, index) => {
+    const result = path + '.quizzes[' + index + ']'
+    checkObject(quiz, result, ['date', 'category', 'correct', 'total'])
+    checkDate(quiz.date, result + '.date')
+    if (!categories.some(c => c === quiz.category)) throw Error(result + '.category is invalid.')
+    checkCount(quiz.correct, result + '.correct')
+    checkCount(quiz.total, result + '.total')
+    if (!quiz.total || quiz.correct > quiz.total) throw Error(result + ' has invalid answer counts.')
+  })
 }
 
-// Validate profiles before replacing any local data.
-function validProfile(user: unknown): user is Profile {
-  if (!object(user)) return false
-  const { settings, categoryScores, marks, activity, quizzes } = user
-  return typeof user.id === 'string' && !!user.id && typeof user.username === 'string' && !!user.username.trim() &&
-    [user.totalScore, user.currentStreak, user.longestStreak, user.correctAnswers, user.incorrectAnswers].every(count) &&
-    (user.lastActiveDate === null || dateKey(user.lastActiveDate)) &&
-    object(categoryScores) && categories.every(key => count(categoryScores[key])) &&
-    object(settings) && themes.some(theme => theme === settings.theme) && lengths.some(n => n === settings.length) &&
-    [settings.sound, settings.romaji, settings.hints].every(v => typeof v === 'boolean') &&
-    object(marks) && Object.values(marks).every(v => v === 'learned' || v === 'revision') &&
-    object(activity) && Object.entries(activity).every(([date,n]) => dateKey(date) && count(n)) &&
-    Array.isArray(quizzes) && quizzes.every(q => object(q) && dateKey(q.date) &&
-      categories.some(key => key === q.category) && count(q.correct) && count(q.total) && q.total > 0 && q.correct <= q.total)
-}
-
-// Accept complete backups and the initial score file format.
+// Accept only a complete backup or the exact score.json seed structure.
 export function parseStore(raw: string): Store {
   const data: unknown = JSON.parse(raw)
-  if (!object(data) || !Array.isArray(data.users) || !data.users.length) throw Error('Missing profiles')
-  const users = data.users.map(row => {
-    const user = !('active' in data) && object(row) ? { ...newUser('', ''), ...row } : row
-    if (object(user) && object(user.settings)) {
-      const settings = user.settings
-      if (settings.theme === 'light') settings.theme = 'day'
-      if (settings.theme === 'dark') settings.theme = 'night'
-      if (settings.theme === 'system') settings.theme = preferredTheme()
+  checkObject(data, 'Progress')
+  const isSeed = !Object.hasOwn(data, 'active')
+  checkObject(data, 'Progress', isSeed ? ['users'] : ['users', 'active'])
+  if (!Array.isArray(data.users) || !data.users.length) throw Error('Progress.users must be a nonempty array.')
+  const ids = new Set<string>()
+  const users = data.users.map((row: unknown, index) => {
+    const path = 'users[' + index + ']'
+    if (isSeed) {
+      checkObject(row, path, scoreFields)
+      row = { ...newUser('', ''), ...row }
     }
-    if (!validProfile(user)) throw Error('Invalid profile')
-    return user
+    checkProfile(row, path)
+    if (ids.has(row.id)) throw Error(path + '.id duplicates another profile ID.')
+    ids.add(row.id)
+    return row
   })
-  const active = data.active ?? users[0].id
-  if (typeof active !== 'string' || !users.some(u => u.id === active) ||
-    new Set(users.map(u => u.id)).size !== users.length) throw Error('Invalid profile IDs')
+  const active = isSeed ? users[0].id : data.active
+  checkText(active, 'Progress.active')
+  if (!ids.has(active)) throw Error('Progress.active must match a profile ID.')
   return { users, active }
 }
 
@@ -154,11 +196,7 @@ export function useProgress() {
 
 // Download a portable snapshot of all profiles.
 export function exportStore(store: Store) {
-  const link = document.createElement('a')
-  link.href = URL.createObjectURL(new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' }))
-  link.download = 'kotoba-' + day() + '.json'
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+  downloadJson('kotoba-' + day() + '.json', store)
 }
 
 // Play a short local tone after a user action.

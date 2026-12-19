@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import type { Category, Profile, Session } from '../types/learning'
-import { cardKey, decks, directions, filters, labels, makeQuiz, names } from '../utils/decks'
+import type { Category, Decks, Profile, Session } from '../types/learning'
+import { cardKey, directions, filters, labels, makeQuiz, names } from '../utils/decks'
 import { lengths } from '../utils/progress'
 import { Icon } from './home'
 
 interface Props {
+  decks: Decks
   category: Category
   categories: Category[]
   user: Profile
@@ -13,7 +14,7 @@ interface Props {
 }
 
 // Configure either a review deck or a scored quiz.
-export function ModeSelection({ category, categories, user, choose, start }: Props) {
+export function ModeSelection({ category, categories, decks, user, choose, start }: Props) {
   const [filter,setFilter] = useState('all')
   const [revision,setRevision] = useState(false)
   const [quiz,setQuiz] = useState(false)

@@ -2,7 +2,7 @@ import hiragana from '../../../data/hiragana.json'
 import katakana from '../../../data/katakana.json'
 import kanji from '../../../data/kanji.json'
 import vocabulary from '../../../data/japanese_vocabulary.json'
-import type { Category, Entry, Field, Profile, Question } from '../types/learning'
+import type { Category, Decks, Entry, Field, Profile, Question } from '../types/learning'
 
 export const categories: Category[] = ['hiragana', 'katakana', 'kanji', 'vocabulary']
 export const names = { hiragana: 'Hiragana', katakana: 'Katakana', kanji: 'Kanji', vocabulary: 'Vocabulary' }
@@ -42,7 +42,7 @@ export function cardKey(category: Category, card: Entry) {
 }
 
 // Count only cards still present in the source.
-export function learned(user: Profile, category: Category) {
+export function learned(user: Profile, category: Category, decks: Decks) {
   return decks[category].filter(card => user.marks[cardKey(category, card)] === 'learned').length
 }
 

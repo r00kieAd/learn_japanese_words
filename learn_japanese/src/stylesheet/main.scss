@@ -115,6 +115,22 @@ nav {
   padding: 22px 16px 86px;
 }
 .landscape { position: absolute; z-index: -1; bottom: 0; right: 0; height: 102px; }
+.close-profile {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  font-size: 1.45rem;
+  &:hover { color: var(--accent); }
+}
+.greeting {
+  display: inline-grid;
+  > span { grid-area: 1 / 1; }
+  [lang="ja-Latn"] { visibility: hidden; }
+}
+.greeting:hover, .profile:focus-visible .greeting {
+  [lang="ja"] { visibility: hidden; }
+  [lang="ja-Latn"] { visibility: visible; }
+}
 .profile {
   text-align: left;
   font-size: .94rem;
