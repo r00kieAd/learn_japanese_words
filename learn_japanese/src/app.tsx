@@ -3,7 +3,7 @@ import type { Category, Session } from './types/learning'
 import { record, themes, useProgress } from './utils/progress'
 import { Home, Navbar, ProfilePicker, type Page } from './components/home'
 import { ModeSelection } from './components/mode_selection'
-import { Flashcards, Quiz } from './components/session'
+import { Flashcards, ScoredSession } from './components/session'
 import { Scoreboard, Settings } from './components/dashboard'
 import { categories } from './utils/decks'
 import { useDecks } from './utils/deck_files'
@@ -51,7 +51,7 @@ export default function App() {
       {page === 'Home' && <Home user={user} decks={decks} profiles={() => setProfiles(true)}
         choose={key => { setCategory(key); navigate('Practice') }} />}
       {page === 'Practice' && (session
-        ? session.questions ? <Quiz {...props}/> : <Flashcards {...props}/>
+        ? session.mode === 'flashcards' ? <Flashcards {...props}/> : <ScoredSession {...props}/>
         : <ModeSelection key={category} category={category} categories={categories} user={user} decks={decks}
           choose={setCategory} start={next => { setSession(next); window.scrollTo(0,0) }} />)}
       {page === 'Scoreboard' && <Scoreboard user={user} decks={decks}/>}

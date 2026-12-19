@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import type { Decks, EditableDeck, Preferences, Profile, Store, Theme, Vocabulary } from '../types/learning'
 import { categories, decks as bundled, learned, names } from '../utils/decks'
 import { downloadJson, filenames, parseDeck } from '../utils/deck_files'
+import { modes } from '../utils/exercises'
 import { importError } from '../utils/json_validation'
 import { exportStore, lengths, newUser, parseStore, playTone, streak, themes } from '../utils/progress'
 import { Progress, Week } from './home'
@@ -27,9 +28,9 @@ export function Scoreboard({ user, decks }: { user: Profile; decks: Decks }) {
           <small>{learned(user,key,decks)} / {decks[key].length} learned</small>
         </div>)}
       </section>
-      <section className="panel"><h2>Recent quizzes</h2><small>{user.quizzes.length} completed</small>
+      <section className="panel"><h2>Recent sessions</h2><small>{user.quizzes.length} completed</small>
         {user.quizzes.slice(0,6).map((q,i) => <div className="line row" key={i}>
-          <span>{names[q.category]} <small>{q.date}</small></span>{q.correct} / {q.total}</div>)}
+          <span>{names[q.category]} · {modes[q.mode ?? 'quiz']} <small>{q.date}</small></span>{q.correct} / {q.total}</div>)}
       </section>
     </div>
     <details className="panel"><summary>Activity history · {Object.keys(user.activity).length} days</summary>
@@ -105,7 +106,7 @@ interface Props extends DeckControls {
   profiles: () => void
 }
 
-const toggles = { romaji: 'Show romaji on flashcards', hints: 'Show reading hints in quizzes', sound: 'Sound effects' }
+const toggles = { romaji: 'Show romaji on flashcards and speaking exercises', hints: 'Show reading hints in quizzes', sound: 'Sound effects' }
 
 // Manage preferences, profile backups and progress resets.
 export function Settings({ user, store, save, update, profiles, decks, replaceDeck }: Props) {
@@ -147,7 +148,7 @@ export function Settings({ user, store, save, update, profiles, decks, replaceDe
       {(Object.keys(toggles) as (keyof typeof toggles)[]).map(key =>
         <label key={key} className="row">{toggles[key]}
           <input type="checkbox" checked={settings[key]} onChange={e => change({[key]:e.target.checked})}/></label>)}
-      <label className="row">Default quiz length<select value={settings.length} onChange={e => change({length:Number(e.target.value)})}>
+      <label className="row">Default session length<select value={settings.length} onChange={e => change({length:Number(e.target.value)})}>
         {lengths.map(n => <option key={n}>{n}</option>)}</select></label>
     </div>
     <div className="panel stack"><h2>Local progress</h2>

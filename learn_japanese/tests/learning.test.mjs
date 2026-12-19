@@ -10,6 +10,55 @@ const { parseDeck, loadDeck } = await server.ssrLoadModule('/src/utils/deck_file
 const { newUser, record, parseStore, streak } = await server.ssrLoadModule('/src/utils/progress.ts')
 const { greeting } = await server.ssrLoadModule('/src/utils/greeting.ts')
 
+const { matchesSpeech, matchesTyping } = await server.ssrLoadModule('/src/utils/exercises.ts')
+
+// Check script differences and keyboard normalization across all four decks.
+test('typing requires the displayed Japanese spelling', () => {
+  for (const cards of Object.values(decks)) {
+    for (const card of cards) {
+      assert.ok(matchesTyping(card, card.japanese.normalize('NFD')))
+      assert.equal(matchesTyping(card, card.japanese + 'あ'), false)
+    }
+  }
+  assert.ok(matchesTyping({ japanese: 'ガ' }, ' ｶﾞ '))
+  assert.equal(matchesTyping({ japanese: 'ガ' }, 'が'), false)
+  assert.equal(matchesTyping({ japanese: '山' }, 'やま'), false)
+})
+
+// A whole recognized phrase can use either script or the exact written form.
+test('speech recognizes kana, kanji and punctuation without substring matches', () => {
+  for (const cards of Object.values(decks)) {
+    for (const card of cards) {
+      assert.ok(matchesSpeech(card, card.japanese))
+      assert.ok(matchesSpeech(card, card.reading + '。'))
+    }
+  }
+  const card = { japanese: '山', reading: 'やま' }
+  assert.ok(matchesSpeech(card, 'ヤ マ。'))
+  for (const heard of ['', '。', 'や', 'おやま', '川']) assert.equal(matchesSpeech(card, heard), false)
+})
+
+// Preserve previous quiz records while recording each scored mode independently.
+test('exercise results update points, accuracy, streaks and backup history', () => {
+  const card = decks.kanji[0]
+  let user = newUser('Test')
+  const result = { category: 'kanji', date: '2026-01-01', correct: 1, total: 1 }
+  user.quizzes.push(result)
+  for (const mode of ['typing','speaking','quiz']) {
+    user = record(user, 'kanji', { card, correct: true, result: { ...result, mode } })
+    user = record(user, 'kanji', { card, correct: false })
+  }
+  assert.equal(user.totalScore, 30)
+  assert.equal(user.categoryScores.kanji, 30)
+  assert.equal(user.correctAnswers, 3)
+  assert.equal(user.incorrectAnswers, 3)
+  assert.equal(user.currentStreak, 1)
+  const store = { users: [user], active: user.id }
+  assert.deepEqual(parseStore(JSON.stringify(store)), store)
+  user.quizzes[0].mode = 'unknown'
+  assert.throws(() => parseStore(JSON.stringify(store)), /mode/)
+})
+
 // A bad row anywhere must reject the entire file, even after valid cards.
 test('strict deck schemas and field types', () => {
   for (const category of ['kanji', 'vocabulary']) {

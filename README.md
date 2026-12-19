@@ -1,6 +1,6 @@
 # Kotoba
 
-Kotoba is a Japanese learning app for desktop and mobile. Practice Hiragana, Katakana, Kanji and vocabulary with flashcards and multiple-choice quizzes.
+Kotoba is a Japanese learning app for desktop and mobile. Practice Hiragana, Katakana, Kanji and vocabulary with flashcards, multiple-choice quizzes, listening and speaking, or typing.
 
 The app uses React, TypeScript, SCSS and Vite. It runs in the browser without a backend, database or sign-in. Each learner has a local profile.
 
@@ -41,24 +41,30 @@ Quizzes offer four answers per question. Choose a question type and a session le
 - Kanji and Vocabulary support Japanese to English and English to Japanese.
 - Kanji also supports Japanese to hiragana reading.
 
+Listening & Speaking Exercise plays the card's Japanese reading when you select Listen. Select Speak, allow microphone access and repeat the word once. The first recognized phrase is submitted automatically. The app accepts the written word or its reading and ignores punctuation. Recognition can mishear short sounds. A speech error or cancelled attempt earns no score and lets you retry.
+
+Speech uses browser features with no extra npm packages. Japanese playback needs a Japanese voice. Speech recognition depends on browser support and may send audio to a browser service. The app does not store recordings or transcripts.
+
+Typing shows the Japanese text to copy. Use a Japanese keyboard, finish any character conversion, then press Enter or select Check answer. Match the displayed spelling and script. For example, type ア for ア, even though あ has the same pronunciation.
+
 ## Scores, progress and streaks
 
-- A correct quiz answer adds 10 points to both the total and the deck score. It marks the card Learned.
+- A correct quiz, speaking or typing answer adds 10 points to both the total and the deck score. It marks the card Learned.
 - An incorrect answer adds no points and marks the card Needs revision. Flashcards never change the score.
-- Each answer is saved immediately, even if you leave early. The final answer records the quiz as completed.
-- Accuracy is the percentage of submitted quiz answers that were correct. Deck progress is the percentage of cards currently marked Learned.
-- Revealing a flashcard, marking a card or answering a quiz question counts as activity. The streak increases once per local calendar day. Missing a full day resets the current streak and preserves the longest streak.
+- Each answer is saved immediately, even if you leave early. The final answer records the session as completed.
+- Accuracy is the percentage of submitted answers that were correct. Deck progress is the percentage of cards currently marked Learned.
+- Revealing a flashcard, marking a card or submitting a scored answer counts as activity. The streak increases once per local calendar day. Missing a full day resets the current streak and preserves the longest streak.
 
-Open Scoreboard to see total and deck scores, correct and incorrect answers, accuracy, deck progress, streaks, daily activity, the completed quiz count and the six most recent results.
+Open Scoreboard to see total and deck scores, correct and incorrect answers, accuracy, deck progress, streaks, daily activity, the completed session count and the six most recent results.
 
 ## Settings
 
 - Switch profile opens the list of learners and the new profile form.
 - Theme selects Day for a light background, Dusk for warm sunset colors or Night for a dark background. The header button cycles through all three.
-- Show romaji on flashcards displays the pronunciation in Latin letters on the back of each card.
+- Show romaji on flashcards and speaking exercises displays the pronunciation in Latin letters.
 - Show reading hints in quizzes displays hiragana below answers containing kanji or katakana.
 - Sound effects plays a short tone when you flip a card or answer a question.
-- Default quiz length sets the starting choice to 10, 20 or 30 questions. You can change it for an individual quiz.
+- Default session length sets the starting choice to 10, 20 or 30 questions. You can change it for an individual scored session.
 - Export JSON downloads a backup of all profiles, progress and settings.
 - Import JSON checks a backup and asks for confirmation before replacing all local profiles. It does not merge profiles. Export your current progress first.
 - Reset my progress clears the active learner's scores, card marks, streaks and history after confirmation. It keeps the profile, settings and other learners.

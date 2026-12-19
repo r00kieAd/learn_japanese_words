@@ -3,6 +3,8 @@ import type { Mark, Profile, Review, Session } from '../types/learning'
 import { cardKey, names, shuffle } from '../utils/decks'
 import { day, playTone } from '../utils/progress'
 import { Icon, Progress } from './home'
+import { SpeakingInput, TypingInput } from './exercise_input'
+import { matchesSpeech, matchesTyping, modes } from '../utils/exercises'
 
 interface Props {
   session: Session
@@ -87,29 +89,35 @@ function language(text: string) {
 }
 
 // Lock each submission and persist points immediately.
-export function Quiz({ session, user, review, exit }: Props) {
-  const questions = session.questions!
+export function ScoredSession({ session, user, review, exit }: Props) {
+  const { mode, questions, cards } = session
   const [index,setIndex] = useState(0)
   const [answer,setAnswer] = useState('')
   const [score,setScore] = useState(0)
-  const question = questions[index]
-  const total = questions.length
+  const [wasCorrect,setWasCorrect] = useState(false)
+  const question = questions?.[index]
+  const total = questions?.length ?? cards.length
+  const card = question?.card ?? cards[index]
+  const prompt = question?.prompt ?? card?.japanese
+  const expected = question?.correct ?? (mode === 'speaking' ? card?.reading : card?.japanese)
   const last = index === total - 1
 
-  // Finalize the session on the last answer even if results are skipped.
+  // Apply the same scoring and history rules to all three exercises.
   function submit(text: string) {
-    if (answer) return
-    const correct = text === question.correct
+    if (answer || mode === 'flashcards') return
+    const correct = mode === 'speaking' ? matchesSpeech(card, text)
+      : mode === 'typing' ? matchesTyping(card, text) : text === expected
     const next = score + Number(correct)
+    setWasCorrect(correct)
     setScore(next)
     setAnswer(text)
     if (user.settings.sound) playTone(correct)
-    review({ card: question.card, correct,
-      result: last ? { date: day(), category: session.category, correct: next, total } : undefined })
+    review({ card, correct,
+      result: last ? { mode, date: day(), category: session.category, correct: next, total } : undefined })
   }
 
-  if (!question) return <section className="narrow panel stack center">
-    <Icon name="scoreboard"/><h1>Quiz complete</h1>
+  if (index >= total) return <section className="narrow panel stack center">
+    <Icon name="scoreboard"/><h1>{modes[mode]} complete</h1>
     <h2>{score} of {total} correct · {Math.round(score/total*100)}%</h2>
     <p>{names[session.category]} · +{score*10} points</p>
     <button className="primary" onClick={exit}>Back to practice</button>
@@ -119,15 +127,27 @@ export function Quiz({ session, user, review, exit }: Props) {
     <div className="row"><button onClick={exit}>← Practice</button><strong>{names[session.category]}</strong>
       <small>{index+1} / {total}</small></div>
     <Progress value={index+Number(!!answer)} total={total}/>
-    <div className="panel stack"><small>Choose the {session.direction.toLowerCase()} answer</small>
-      <h1 className="prompt" lang={language(question.prompt)}>{question.prompt}</h1></div>
-    <div className="grid">{question.options.map(({text,hint}) =>
+    <div className="panel stack">
+      <small>{question ? 'Choose the ' + session.direction.toLowerCase() + ' answer' : modes[mode]}</small>
+      <h1 className="prompt" lang={language(prompt)}>{prompt}</h1>
+      {mode === 'speaking' && <>
+        {card.reading !== prompt && <span lang="ja">{card.reading}</span>}
+        {user.settings.romaji && <span>{card.romaji}</span>}
+        <small>Scores compare the transcript with the word or its reading.</small>
+      </>}
+      {!question && 'english' in card && <small>{card.english}</small>}
+    </div>
+    {mode === 'speaking' && <SpeakingInput key={index} reading={card.reading} answer={answer} submit={submit}/>}
+    {mode === 'typing' && <TypingInput key={index} answer={answer} submit={submit}/>}
+    {question && <div className="grid">{question.options.map(({text,hint}) =>
       <button key={text} disabled={!!answer} onClick={() => submit(text)}
         className={'answer panel ' + (!answer ? '' : text === question.correct ? 'correct' : text === answer ? 'wrong' : '')}>
         <span lang={language(text)}>{text}</span>{hint && user.settings.hints && <small lang="ja">{hint}</small>}
-      </button>)}</div>
-    <strong role="status">{answer && (answer === question.correct ? 'Correct! +10 pts' : <>Correct answer <span lang={language(question.correct)}>{question.correct}</span></>)}</strong>
-    <button className="primary" disabled={!answer} onClick={() => { setIndex(index+1); setAnswer('') }}>
-      {last ? 'View results' : 'Next question'}</button>
+      </button>)}</div>}
+    {answer && <strong role="status" className={'feedback ' + (wasCorrect ? 'correct' : 'wrong')}>
+      {wasCorrect ? 'Correct! +10 pts' : <>0 pts · Expected <span lang={language(expected)}>{expected}</span></>}
+    </strong>}
+    {(answer || question) && <button className="primary" disabled={!answer} onClick={() => { setIndex(index+1); setAnswer('') }}>
+      {last ? 'View results' : 'Next question'}</button>}
   </section>
 }

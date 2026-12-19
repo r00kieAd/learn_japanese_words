@@ -115,7 +115,16 @@ function checkProfile(user: unknown, path: string): asserts user is Profile {
   if (!Array.isArray(quizzes)) throw Error(path + '.quizzes must be an array.')
   quizzes.forEach((quiz: unknown, index) => {
     const result = path + '.quizzes[' + index + ']'
-    checkObject(quiz, result, ['date', 'category', 'correct', 'total'])
+    const fields = ['date', 'category', 'correct', 'total']
+    checkObject(quiz, result)
+    // Older backups only contain multiple-choice results.
+    if (Object.hasOwn(quiz, 'mode')) {
+      fields.push('mode')
+      if (quiz.mode !== 'quiz' && quiz.mode !== 'speaking' && quiz.mode !== 'typing') {
+        throw Error(result + '.mode is invalid.')
+      }
+    }
+    checkObject(quiz, result, fields)
     checkDate(quiz.date, result + '.date')
     if (!categories.some(c => c === quiz.category)) throw Error(result + '.category is invalid.')
     checkCount(quiz.correct, result + '.correct')

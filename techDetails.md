@@ -15,7 +15,7 @@ Kotoba runs in the browser. It reads Japanese learning material from JSON files 
 ## Follow one quiz answer
 
 1. `ModeSelection` filters the deck. Its `begin()` function calls `makeQuiz()` to prepare questions.
-2. `Quiz` displays a question. Selecting an answer calls `submit()`, which checks the answer and prevents a second submission.
+2. `ScoredSession` displays a question. Selecting an answer calls `submit()`, which checks the answer and prevents a second submission.
 3. The `review` callback in `App` passes the answer to `record()`. A correct answer adds 10 points and marks the card learned. A wrong answer adds no points and marks it for revision.
 4. `record()` returns an updated profile. `update()` replaces that profile in the list, and `save()` writes the list and active profile ID to browser storage.
 5. React displays the updated state. `Scoreboard` uses the saved totals to calculate accuracy and show progress.
@@ -24,7 +24,7 @@ For example, three correct answers and one wrong answer earn 30 points with 75% 
 
 ## React basics used here
 
-- Props are values or functions a parent passes to a component. For example, `App` gives `Quiz` the current session and a function for reporting answers.
+- Props are values or functions a parent passes to a component. For example, `App` gives `ScoredSession` the current session and a function for reporting answers.
 - `useState()` remembers values between renders, such as the current card number. Its setter asks React to render with the new value.
 - `useEffect()` runs code after rendering. The app uses it to open a dialog, listen for key presses and check for a new day. Cleanup functions remove listeners and stop timers.
 - `useRef()` keeps a reference to a page element so a component can open the profile dialog or file picker.
@@ -59,7 +59,7 @@ This file describes the data shared by the components and utilities. TypeScript 
 
 - `Kana`, `Kanji` and `Vocabulary` describe the card formats. `Entry` accepts any of the three.
 - `Choice` and `Question` describe the answer options, optional hints, prompt and correct answer.
-- `Session` holds the selected cards and optional quiz questions. `Review` reports one learning action. `Result` summarizes a completed quiz.
+- `Session` holds the selected cards and optional quiz questions. `Review` reports one learning action. `Result` summarizes a completed scored session.
 - `Preferences` holds settings. `Profile` holds one learner's settings and progress. `Store` holds all profiles and the active profile ID.
 
 ### src/utils/decks.ts
@@ -78,8 +78,8 @@ For example, both じ and ぢ can be written as `ji`. When the prompt is `ji`, t
 
 ### src/components/mode_selection.tsx
 
-- `ModeSelection()` collects the deck, character filter, revision preference, practice mode, question type and quiz length.
-- `begin()` starts flashcards with the filtered cards or builds a quiz. It shows a message if the selection cannot produce a valid question.
+- `ModeSelection()` collects the deck, character filter, revision preference, practice mode, question type and session length.
+- `begin()` starts flashcards with the filtered cards or builds a quiz. For speaking and typing it shuffles the cards and takes up to the selected session length. It shows a message if the selection cannot produce a valid question.
 
 ### src/components/session.tsx
 
@@ -89,8 +89,22 @@ For example, both じ and ぢ can be written as `ji`. When the prompt is `ji`, t
 - `mark(value)` saves Learned or Needs revision and advances when another card is available.
 - `keyboard(event)` handles the arrow keys for movement and F for flipping. Space also flips the card when the page body has focus.
 - `language(text)` detects Japanese characters and sets the language used for quiz typography.
-- `Quiz()` displays questions, answer feedback, session progress and the final result.
-- `submit(text)` checks one answer, updates the session score and sends the review to `App`. The last answer also sends a completed quiz result.
+- `ScoredSession()` displays quiz, speaking or typing prompts, tracks progress and shows the result.
+- `submit(text)` checks one answer, updates the session score and sends the review to `App`. The last answer also sends a completed session result.
+
+### src/components/exercise_input.tsx
+
+- `TypingInput()` accepts Japanese keyboard input. It waits for character conversion to finish before treating Enter as a submission.
+- `SpeakingInput()` coordinates playback and microphone use. Only one can run at a time.
+- `play()` reads the kana pronunciation aloud using a Japanese speech synthesis voice.
+- `speak()` starts one Japanese recognition attempt. The final transcript goes to `submit()`. Each audio operation has a local `finish()` handler to clear its status and report errors.
+- `cancel()` stops active audio and ignores late recognition results. The `hide()` handler cancels when the tab becomes hidden.
+
+### src/utils/exercises.ts
+
+- `matchesTyping()` normalizes Unicode width and composition, then compares the spelling in the displayed script.
+- `spokenForm()` removes spaces and punctuation and converts katakana to hiragana.
+- `matchesSpeech()` checks the normalized transcript against the card's Japanese spelling and reading.
 
 ## Profiles, scores and storage
 
@@ -117,8 +131,8 @@ The browser stores progress under `kotoba.progress.v1` in `localStorage`. The ap
 
 ### src/components/dashboard.tsx
 
-- `Scoreboard()` calculates accuracy from correct and incorrect answers. It shows points, deck progress, streaks, activity and the six most recent completed quizzes.
-- `Settings()` displays profile controls, theme, romaji, reading hints, sound, quiz length and backup options.
+- `Scoreboard()` calculates accuracy from correct and incorrect answers. It shows points, deck progress, streaks, activity and the six most recent completed sessions.
+- `Settings()` displays profile controls, theme, romaji, reading hints, sound, session length and backup options.
 - `change(next)` merges changed preferences with the learner's other settings and saves them.
 - `restore(file)` reads and validates a backup, then asks before replacing all local profiles. An invalid file leaves existing profiles unchanged.
 - `reset()` asks for confirmation and clears the active learner's progress while preserving their ID, name and settings.

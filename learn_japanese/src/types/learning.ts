@@ -28,7 +28,10 @@ export interface Preferences {
   sound: boolean
   length: number
 }
+export type PracticeMode = 'flashcards' | 'quiz' | 'speaking' | 'typing'
+
 export interface Result {
+  mode?: Exclude<PracticeMode, 'flashcards'>
   date: string
   category: Category
   correct: number
@@ -51,6 +54,7 @@ export interface Profile {
 }
 export interface Store { users: Profile[]; active: string }
 export interface Session {
+  mode: PracticeMode
   category: Category
   cards: Entry[]
   questions?: Question[]

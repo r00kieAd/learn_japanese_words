@@ -237,6 +237,15 @@ input:not([type]), select {
 .row select { width: auto; margin: 0; text-transform: capitalize; }
 input[type=checkbox] { width: 22px; height: 22px; flex: none; }
 .mode, .answer, .flash { display: grid; place-items: center; gap: 8px; align-content: center; }
+.practice-modes .mode {
+  padding: 16px 10px;
+  i { font-size: 1.25rem; }
+}
+.typing {
+  margin: 0;
+  input:not([type]) { text-align: center; font-size: 1.5rem; }
+}
+.feedback { padding: 12px; border-radius: 12px; }
 .mode[aria-pressed=true] { background: var(--tint); border-color: var(--accent); color: var(--accent); }
 .primary, .secondary { padding: 13px 10px; border-radius: 12px; }
 .primary { background: var(--accent); color: var(--on-accent); }
