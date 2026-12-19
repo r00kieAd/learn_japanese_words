@@ -67,3 +67,16 @@ test('profile backups', () => {
   assert.throws(() => parseStore('{"users":[]}'))
   assert.throws(() => parseStore('{"users":[{"username":"A","id":"a","marks":null}]}'))
 })
+
+// Preserve existing scores when upgrading older theme preferences.
+test('theme migration and dusk backups', () => {
+  for (const [theme, expected] of [['light','day'], ['dark','night'], ['system','day'], ['dusk','dusk']]) {
+    const user = newUser('A')
+    user.settings.theme = theme
+    user.totalScore = 40
+    const backup = JSON.stringify({ users: [user], active: user.id })
+    const restored = parseStore(backup).users[0]
+    assert.equal(restored.settings.theme, expected)
+    assert.equal(restored.totalScore, 40)
+  }
+})

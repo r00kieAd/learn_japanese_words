@@ -1,11 +1,17 @@
 import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 import seed from '../../../data/score.json'
 import type { Category, Profile, Review, Store } from '../types/learning'
 import { cardKey, categories } from './decks'
 
 const storageKey = 'kotoba.progress.v1'
 export const lengths = [10, 20, 30]
-export const themes = ['light', 'dark', 'system'] as const
+export const themes = ['day', 'dusk', 'night'] as const
+
+// Match the device appearance for new and legacy System profiles.
+function preferredTheme() {
+  return globalThis.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'night' : 'day'
+}
 
 // Build local calendar keys without converting midnight to UTC.
 export function day(offset = 0, now = new Date()) {
@@ -26,7 +32,7 @@ export function newUser(username: string, id: string = crypto.randomUUID?.() ?? 
     correctAnswers: 0, incorrectAnswers: 0,
     categoryScores: { hiragana: 0, katakana: 0, kanji: 0, vocabulary: 0 },
     activity: {}, marks: {}, quizzes: [],
-    settings: { theme: 'system', hints: true, romaji: true, sound: false, length: 10 },
+    settings: { theme: preferredTheme(), hints: true, romaji: true, sound: false, length: 10 },
   }
 }
 
@@ -86,6 +92,12 @@ export function parseStore(raw: string): Store {
   if (!object(data) || !Array.isArray(data.users) || !data.users.length) throw Error('Missing profiles')
   const users = data.users.map(row => {
     const user = !('active' in data) && object(row) ? { ...newUser('', ''), ...row } : row
+    if (object(user) && object(user.settings)) {
+      const settings = user.settings
+      if (settings.theme === 'light') settings.theme = 'day'
+      if (settings.theme === 'dark') settings.theme = 'night'
+      if (settings.theme === 'system') settings.theme = preferredTheme()
+    }
     if (!validProfile(user)) throw Error('Invalid profile')
     return user
   })
@@ -127,7 +139,13 @@ export function useProgress() {
 
   // Replace just the selected profile.
   function update(profile: Profile) {
-    save({ ...store, users: store.users.map(u => u.id === profile.id ? profile : u) })
+    const next = { ...store, users: store.users.map(u => u.id === profile.id ? profile : u) }
+    if (profile.settings.theme !== user.settings.theme && document.startViewTransition &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(() => flushSync(() => save(next)))
+    } else {
+      save(next)
+    }
   }
 
   const user = store.users.find(u => u.id === store.active) ?? store.users[0]

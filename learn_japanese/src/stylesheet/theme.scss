@@ -22,10 +22,32 @@
   --green: #30856b;
   --violet: #8460b5;
   color-scheme: light;
-  .sun { display: none; }
+  --sky-gradient: linear-gradient(110deg, var(--sky) 25%, var(--sky-end));
 }
 
-@mixin dark {
+.app[data-theme='dusk'] {
+  --lemon: #FFF78A;
+  --gold: #FFE382;
+  --apricot: #FFC47E;
+  --peach: #FFAD84;
+  --bg: color-mix(in srgb, var(--apricot) 25%, white);
+  --paper: color-mix(in srgb, var(--gold) 10%, white);
+  --ink: #482c24;
+  --muted: #795342;
+  --line: #edc9a4;
+  --track: #f5dfc3;
+  --accent: #a34021;
+  --tint: color-mix(in srgb, var(--peach) 45%, var(--paper));
+  --shadow: 0 3px 10px #8946220c;
+  --sky-gradient: linear-gradient(145deg,
+    color-mix(in srgb, var(--lemon) 32%, var(--paper)),
+    color-mix(in srgb, var(--gold) 65%, var(--paper)) 37%,
+    var(--apricot) 68%, var(--peach));
+  .landscape { filter: sepia(.38) saturate(1.15); }
+  .theme-button { background: var(--tint); color: var(--accent); }
+}
+
+.app[data-theme='night'] {
   color-scheme: dark;
   --bg: #161b24;
   --paper: #212936;
@@ -45,13 +67,31 @@
   --green: #84d6b8;
   --violet: #cbacff;
   .landscape { filter: brightness(.74) saturate(.8); }
-  .moon { display: none; }
-  .sun { display: block; }
 }
 
-.app[data-theme='dark'] { @include dark; }
-@media (prefers-color-scheme: dark) {
-  .app[data-theme='system'] { @include dark; }
+// Reveal the new palette diagonally from the upper left.
+@keyframes sunset {
+  from { clip-path: circle(0 at 0 0); }
+  to { clip-path: circle(145vmax at 0 0); }
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translate(-12px, -16px); }
+  to { opacity: 1; transform: translate(0, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: sunset .58s ease-in-out both; }
+  .theme-button span { view-transition-name: theme-icon; }
+  ::view-transition-old(theme-icon) { animation: arrive .25s ease-in-out reverse both; }
+  ::view-transition-new(theme-icon) { animation: arrive .35s .15s ease-in-out both; }
+  @supports not (view-transition-name: theme-icon) {
+    .theme-button span { animation: arrive .4s ease-in-out; }
+    .app, header, nav, .panel, .circle, .symbol {
+      transition: background-color .4s ease-in-out, color .4s ease-in-out, border-color .4s ease-in-out;
+    }
+  }
 }
 
 .hiragana { --deck: var(--red); }

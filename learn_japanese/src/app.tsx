@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import type { Category, Session } from './types/learning'
-import { record, useProgress } from './utils/progress'
-import { Home, Icon, Navbar, ProfilePicker, type Page } from './components/home'
+import { record, themes, useProgress } from './utils/progress'
+import { Home, Navbar, ProfilePicker, type Page } from './components/home'
 import { ModeSelection } from './components/mode_selection'
 import { Flashcards, Quiz } from './components/session'
 import { Scoreboard, Settings } from './components/dashboard'
 import { categories } from './utils/decks'
+
+const themeIcons = { day: 'fa-sun', dusk: 'fa-mountain-sun', night: 'fa-moon' }
 
 // Coordinate navigation and pass the active learner to each screen.
 export default function App() {
@@ -22,11 +24,13 @@ export default function App() {
     window.scrollTo(0, 0)
   }
 
-  // Toggle the effective theme while retaining System in settings.
+  const theme = user.settings.theme
+  const nextTheme = themes[(themes.indexOf(theme) + 1) % themes.length]
+  const themeLabel = 'Current theme: ' + theme + '. Switch to ' + nextTheme
+
+  // Cycle through the three times of day.
   function toggleTheme() {
-    const theme = user.settings.theme
-    const dark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
-    update({ ...user, settings: { ...user.settings, theme: dark ? 'light' : 'dark' } })
+    update({ ...user, settings: { ...user.settings, theme: nextTheme } })
   }
 
   const props = { user, session: session!, exit: () => navigate('Practice'),
@@ -34,9 +38,11 @@ export default function App() {
 
   return <div className="app" data-theme={user.settings.theme}>
     <header><div className="container toolbar">
-      <button className="brand" onClick={() => navigate('Home')}><img src="/favicon.svg" alt="" />Kotoba</button>
+      <button className="brand" onClick={() => navigate('Home')}><img src="/japanese-gate.png" alt="" />Kotoba</button>
       <Navbar page={page} navigate={navigate} />
-      <button className="circle" aria-label="Toggle theme" onClick={toggleTheme}><Icon name="moon"/><Icon name="sun"/></button>
+      <button className="circle theme-button" aria-label={themeLabel} title={themeLabel} onClick={toggleTheme}>
+        <span key={theme} aria-hidden="true"><i className={'fa-solid ' + themeIcons[theme]} /></span>
+      </button>
     </div></header>
     <main className="container">
       {warning && <p role="alert">{warning}</p>}

@@ -81,7 +81,7 @@ export function Settings({ user, store, save, update, profiles }: Props) {
     <div className="panel stack">
       <button className="row" onClick={profiles}>Switch profile <strong>{user.username} ›</strong></button>
       <label className="row">Theme<select value={settings.theme} onChange={e => change({theme:e.target.value as Theme})}>
-        {themes.map(theme => <option key={theme}>{theme}</option>)}</select></label>
+        {themes.map(theme => <option key={theme} value={theme}>{theme[0].toUpperCase() + theme.slice(1)}</option>)}</select></label>
       {(Object.keys(toggles) as (keyof typeof toggles)[]).map(key =>
         <label key={key} className="row">{toggles[key]}
           <input type="checkbox" checked={settings[key]} onChange={e => change({[key]:e.target.checked})}/></label>)}

@@ -1,6 +1,6 @@
 export type Category = 'hiragana' | 'katakana' | 'kanji' | 'vocabulary'
 export type Mark = 'learned' | 'revision'
-export type Theme = 'system' | 'light' | 'dark'
+export type Theme = 'day' | 'dusk' | 'night'
 
 interface BaseEntry {
   japanese: string

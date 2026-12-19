@@ -81,6 +81,11 @@ export function Flashcards({ session, user, review, exit }: Props) {
   </section>
 }
 
+// Apply Japanese typography to dynamic prompts, answers and feedback.
+function language(text: string) {
+  return /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(text) ? 'ja' : 'en'
+}
+
 // Lock each submission and persist points immediately.
 export function Quiz({ session, user, review, exit }: Props) {
   const questions = session.questions!
@@ -115,13 +120,13 @@ export function Quiz({ session, user, review, exit }: Props) {
       <small>{index+1} / {total}</small></div>
     <Progress value={index+Number(!!answer)} total={total}/>
     <div className="panel stack"><small>Choose the {session.direction.toLowerCase()} answer</small>
-      <h1 className="prompt">{question.prompt}</h1></div>
+      <h1 className="prompt" lang={language(question.prompt)}>{question.prompt}</h1></div>
     <div className="grid">{question.options.map(({text,hint}) =>
       <button key={text} disabled={!!answer} onClick={() => submit(text)}
         className={'answer panel ' + (!answer ? '' : text === question.correct ? 'correct' : text === answer ? 'wrong' : '')}>
-        {text}{hint && user.settings.hints && <small lang="ja">{hint}</small>}
+        <span lang={language(text)}>{text}</span>{hint && user.settings.hints && <small lang="ja">{hint}</small>}
       </button>)}</div>
-    <strong role="status">{answer && (answer === question.correct ? 'Correct! +10 pts' : 'Correct answer · ' + question.correct)}</strong>
+    <strong role="status">{answer && (answer === question.correct ? 'Correct! +10 pts' : <>Correct answer <span lang={language(question.correct)}>{question.correct}</span></>)}</strong>
     <button className="primary" disabled={!answer} onClick={() => { setIndex(index+1); setAnswer('') }}>
       {last ? 'View results' : 'Next question'}</button>
   </section>
