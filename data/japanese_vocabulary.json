@@ -1,93 +1,866 @@
 [
-  {"japanese":"ラン","reading":"らん","romaji":"ran","english":"orchid"},
-  {"japanese":"のみもの","reading":"のみもの","romaji":"nomimono","english":"a drink"},
-  {"japanese":"かど","reading":"かど","romaji":"kado","english":"corner"},
-  {"japanese":"つづく","reading":"つづく","romaji":"tsuzuku","english":"continue"},
-  {"japanese":"まだ","reading":"まだ","romaji":"mada","english":"still"},
-  {"japanese":"なみだ","reading":"なみだ","romaji":"namida","english":"tears"},
-  {"japanese":"ばん","reading":"ばん","romaji":"ban","english":"evening"},
-  {"japanese":"はなび","reading":"はなび","romaji":"hanabi","english":"fireworks"},
-  {"japanese":"かばん","reading":"かばん","romaji":"kaban","english":"bag"},
-  {"japanese":"タコ","reading":"たこ","romaji":"tako","english":"octopus"},
-  {"japanese":"オン","reading":"おん","romaji":"on","english":"on"},
-  {"japanese":"タカ","reading":"たか","romaji":"taka","english":"falcon"},
-  {"japanese":"カン","reading":"かん","romaji":"kan","english":"can"},
-  {"japanese":"キス","reading":"きす","romaji":"kisu","english":"kiss"},
-  {"japanese":"カサカサ","reading":"かさかさ","romaji":"kasakasa","english":"rustling noise"},
-  {"japanese":"シワ","reading":"しわ","romaji":"shiwa","english":"wrinkle"},
-  {"japanese":"エア","reading":"えあ","romaji":"ea","english":"air"},
-  {"japanese":"ミス","reading":"みす","romaji":"misu","english":"mistake"},
-  {"japanese":"チワワ","reading":"ちわわ","romaji":"chiwawa","english":"Chihuahua"},
-  {"japanese":"スミス","reading":"すみす","romaji":"sumisu","english":"Smith"},
-  {"japanese":"あに","reading":"あに","romaji":"ani","english":"my older brother"},
-  {"japanese":"ツタ","reading":"つた","romaji":"tsuta","english":"ivy"},
-  {"japanese":"三","reading":"さん","romaji":"san","english":"three"},
-  {"japanese":"一","reading":"いち","romaji":"ichi","english":"one"},
-  {"japanese":"たまご","reading":"たまご","romaji":"tamago","english":"egg"},
-  {"japanese":"げんき","reading":"げんき","romaji":"genki","english":"lively"},
-  {"japanese":"にんげん","reading":"にんげん","romaji":"ningen","english":"human"},
-  {"japanese":"ひらがな","reading":"ひらがな","romaji":"hiragana","english":"hiragana"},
-  {"japanese":"かぞく","reading":"かぞく","romaji":"kazoku","english":"family"},
-  {"japanese":"ひざ","reading":"ひざ","romaji":"hiza","english":"knee"},
-  {"japanese":"ふじ","reading":"ふじ","romaji":"fuji","english":"Fuji"},
-  {"japanese":"しぜん","reading":"しぜん","romaji":"shizen","english":"nature"},
-  {"japanese":"母","reading":"はは","romaji":"haha","english":"mom"},
-  {"japanese":"父","reading":"ちち","romaji":"chichi","english":"dad"},
-  {"japanese":"エンジニア","reading":"えんじにあ","romaji":"enjinia","english":"engineer"},
-  {"japanese":"四","reading":"よん","romaji":"yon","english":"four"},
-  {"japanese":"あね","reading":"あね","romaji":"ane","english":"my older sister"},
-  {"japanese":"五","reading":"ご","romaji":"go","english":"five"},
-  {"japanese":"どうぞよろしく。","reading":"どうぞよろしく","romaji":"douzo yoroshiku","english":"Nice to meet you."},
-  {"japanese":"おとうと","reading":"おとうと","romaji":"otouto","english":"my younger brother"},
-  {"japanese":"かんごし","reading":"かんごし","romaji":"kangoshi","english":"nurse"},
-  {"japanese":"六","reading":"ろく","romaji":"roku","english":"six"},
-  {"japanese":"ゆうめい","reading":"ゆうめい","romaji":"yuumei","english":"famous"},
-  {"japanese":"だいがくせい","reading":"だいがくせい","romaji":"daigakusei","english":"college student"},
-  {"japanese":"むすめ","reading":"むすめ","romaji":"musume","english":"my daughter"},
-  {"japanese":"むすこ","reading":"むすこ","romaji":"musuko","english":"my son"},
-  {"japanese":"おっと","reading":"おっと","romaji":"otto","english":"my husband"},
-  {"japanese":"あたまがいい","reading":"あたまがいい","romaji":"atama ga ii","english":"smart"},
-  {"japanese":"じゃあね","reading":"じゃあね","romaji":"jaa ne","english":"bye"},
-  {"japanese":"またあした。","reading":"またあした","romaji":"mata ashita","english":"See you tomorrow."},
-  {"japanese":"さい","reading":"さい","romaji":"sai","english":"years old"},
-  {"japanese":"中山","reading":"なかやま","romaji":"nakayama","english":"nakayama"},
-  {"japanese":"田中","reading":"たなか","romaji":"tanaka","english":"Tanaka"},
-  {"japanese":"しろい","reading":"しろい","romaji":"shiroi","english":"white"},
-  {"japanese":"くうこう","reading":"くうこう","romaji":"kuukou","english":"airport"},
-  {"japanese":"いそがしい","reading":"いそがしい","romaji":"isogashii","english":"busy"},
-  {"japanese":"ラーメン","reading":"らーめん","romaji":"raamen","english":"ramen"},
-  {"japanese":"おんがく","reading":"おんがく","romaji":"ongaku","english":"music"},
-  {"japanese":"せんせい","reading":"せんせい","romaji":"sensei","english":"teacher"},
-  {"japanese":"かっこいい","reading":"かっこいい","romaji":"kakkoii","english":"cool"},
-  {"japanese":"いいえ","reading":"いいえ","romaji":"iie","english":"no"},
-  {"japanese":"でんわ","reading":"でんわ","romaji":"denwa","english":"telephone"},
-  {"japanese":"はじめまして！","reading":"はじめまして","romaji":"hajimemashite","english":"Nice to meet you!"},
-  {"japanese":"じしん","reading":"じしん","romaji":"jishin","english":"earthquake"},
-  {"japanese":"ねずみ","reading":"ねずみ","romaji":"nezumi","english":"mouse"},
-  {"japanese":"ざせき","reading":"ざせき","romaji":"zaseki","english":"seat"},
-  {"japanese":"めざまし","reading":"めざまし","romaji":"mezamashi","english":"alarm clock"},
-  {"japanese":"ぶし","reading":"ぶし","romaji":"bushi","english":"warrior"},
-  {"japanese":"しばい","reading":"しばい","romaji":"shibai","english":"play"},
-  {"japanese":"テレビ","reading":"てれび","romaji":"terebi","english":"TV"},
-  {"japanese":"バスケットボール","reading":"ばすけっとぼーる","romaji":"basukettobooru","english":"basketball"},
-  {"japanese":"サッカー","reading":"さっかー","romaji":"sakkaa","english":"soccer"},
-  {"japanese":"サッカーをします。","reading":"さっかーをします","romaji":"sakkaa o shimasu","english":"I play soccer."},
-  {"japanese":"ときどき","reading":"ときどき","romaji":"tokidoki","english":"sometimes"},
-  {"japanese":"かしゅ","reading":"かしゅ","romaji":"kashu","english":"singer"},
-  {"japanese":"ロック","reading":"ろっく","romaji":"rokku","english":"rock"},
-  {"japanese":"ジャズ","reading":"じゃず","romaji":"jazu","english":"jazz"},
-  {"japanese":"見ます","reading":"みます","romaji":"mimasu","english":"watch"},
-  {"japanese":"読みます","reading":"よみます","romaji":"yomimasu","english":"read"},
-  {"japanese":"おんぷ","reading":"おんぷ","romaji":"onpu","english":"music note"},
-  {"japanese":"コンビニ","reading":"こんびに","romaji":"konbini","english":"convenience store"},
-  {"japanese":"メインは何にしますか。","reading":"めいんはなににしますか","romaji":"mein wa nani ni shimasu ka","english":"What would you like for the main course?"},
-  {"japanese":"デザートは何にしますか。","reading":"でざーとはなににしますか","romaji":"dezaato wa nani ni shimasu ka","english":"What would you like for dessert?"},
-  {"japanese":"魚をおねがいします。","reading":"さかなをおねがいします","romaji":"sakana o onegai shimasu","english":"Fish, please."},
-  {"japanese":"クモ","reading":"くも","romaji":"kumo","english":"spider"},
-  {"japanese":"ナシ","reading":"なし","romaji":"nashi","english":"pear"},
-  {"japanese":"かぼちゃ","reading":"かぼちゃ","romaji":"kabocha","english":"pumpkin"},
-  {"japanese":"きゃく","reading":"きゃく","romaji":"kyaku","english":"customer"},
-  {"japanese":"かいしゃ","reading":"かいしゃ","romaji":"kaisha","english":"company"},
-  {"japanese":"こんにゃく","reading":"こんにゃく","romaji":"konnyaku","english":"konjac"},
-  {"japanese":"しゅみ","reading":"しゅみ","romaji":"shumi","english":"hobby"}
+  {
+    "japanese": "ラン",
+    "reading": "らん",
+    "romaji": "ran",
+    "english": "orchid"
+  },
+  {
+    "japanese": "のみもの",
+    "reading": "のみもの",
+    "romaji": "nomimono",
+    "english": "a drink"
+  },
+  {
+    "japanese": "かど",
+    "reading": "かど",
+    "romaji": "kado",
+    "english": "corner"
+  },
+  {
+    "japanese": "つづく",
+    "reading": "つづく",
+    "romaji": "tsuzuku",
+    "english": "continue"
+  },
+  {
+    "japanese": "まだ",
+    "reading": "まだ",
+    "romaji": "mada",
+    "english": "still"
+  },
+  {
+    "japanese": "なみだ",
+    "reading": "なみだ",
+    "romaji": "namida",
+    "english": "tears"
+  },
+  {
+    "japanese": "ばん",
+    "reading": "ばん",
+    "romaji": "ban",
+    "english": "evening"
+  },
+  {
+    "japanese": "はなび",
+    "reading": "はなび",
+    "romaji": "hanabi",
+    "english": "fireworks"
+  },
+  {
+    "japanese": "かばん",
+    "reading": "かばん",
+    "romaji": "kaban",
+    "english": "bag"
+  },
+  {
+    "japanese": "タコ",
+    "reading": "たこ",
+    "romaji": "tako",
+    "english": "octopus"
+  },
+  {
+    "japanese": "オン",
+    "reading": "おん",
+    "romaji": "on",
+    "english": "on"
+  },
+  {
+    "japanese": "タカ",
+    "reading": "たか",
+    "romaji": "taka",
+    "english": "falcon"
+  },
+  {
+    "japanese": "カン",
+    "reading": "かん",
+    "romaji": "kan",
+    "english": "can"
+  },
+  {
+    "japanese": "キス",
+    "reading": "きす",
+    "romaji": "kisu",
+    "english": "kiss"
+  },
+  {
+    "japanese": "カサカサ",
+    "reading": "かさかさ",
+    "romaji": "kasakasa",
+    "english": "rustling noise"
+  },
+  {
+    "japanese": "シワ",
+    "reading": "しわ",
+    "romaji": "shiwa",
+    "english": "wrinkle"
+  },
+  {
+    "japanese": "エア",
+    "reading": "えあ",
+    "romaji": "ea",
+    "english": "air"
+  },
+  {
+    "japanese": "ミス",
+    "reading": "みす",
+    "romaji": "misu",
+    "english": "mistake"
+  },
+  {
+    "japanese": "チワワ",
+    "reading": "ちわわ",
+    "romaji": "chiwawa",
+    "english": "Chihuahua"
+  },
+  {
+    "japanese": "スミス",
+    "reading": "すみす",
+    "romaji": "sumisu",
+    "english": "Smith"
+  },
+  {
+    "japanese": "あに",
+    "reading": "あに",
+    "romaji": "ani",
+    "english": "my older brother"
+  },
+  {
+    "japanese": "ツタ",
+    "reading": "つた",
+    "romaji": "tsuta",
+    "english": "ivy"
+  },
+  {
+    "japanese": "三",
+    "reading": "さん",
+    "romaji": "san",
+    "english": "three"
+  },
+  {
+    "japanese": "一",
+    "reading": "いち",
+    "romaji": "ichi",
+    "english": "one"
+  },
+  {
+    "japanese": "たまご",
+    "reading": "たまご",
+    "romaji": "tamago",
+    "english": "egg"
+  },
+  {
+    "japanese": "げんき",
+    "reading": "げんき",
+    "romaji": "genki",
+    "english": "lively"
+  },
+  {
+    "japanese": "にんげん",
+    "reading": "にんげん",
+    "romaji": "ningen",
+    "english": "human"
+  },
+  {
+    "japanese": "ひらがな",
+    "reading": "ひらがな",
+    "romaji": "hiragana",
+    "english": "hiragana"
+  },
+  {
+    "japanese": "かぞく",
+    "reading": "かぞく",
+    "romaji": "kazoku",
+    "english": "family"
+  },
+  {
+    "japanese": "ひざ",
+    "reading": "ひざ",
+    "romaji": "hiza",
+    "english": "knee"
+  },
+  {
+    "japanese": "ふじ",
+    "reading": "ふじ",
+    "romaji": "fuji",
+    "english": "Fuji"
+  },
+  {
+    "japanese": "しぜん",
+    "reading": "しぜん",
+    "romaji": "shizen",
+    "english": "nature"
+  },
+  {
+    "japanese": "母",
+    "reading": "はは",
+    "romaji": "haha",
+    "english": "mom"
+  },
+  {
+    "japanese": "父",
+    "reading": "ちち",
+    "romaji": "chichi",
+    "english": "dad"
+  },
+  {
+    "japanese": "エンジニア",
+    "reading": "えんじにあ",
+    "romaji": "enjinia",
+    "english": "engineer"
+  },
+  {
+    "japanese": "四",
+    "reading": "よん",
+    "romaji": "yon",
+    "english": "four"
+  },
+  {
+    "japanese": "あね",
+    "reading": "あね",
+    "romaji": "ane",
+    "english": "my older sister"
+  },
+  {
+    "japanese": "五",
+    "reading": "ご",
+    "romaji": "go",
+    "english": "five"
+  },
+  {
+    "japanese": "どうぞよろしく。",
+    "reading": "どうぞよろしく",
+    "romaji": "douzo yoroshiku",
+    "english": "Nice to meet you."
+  },
+  {
+    "japanese": "おとうと",
+    "reading": "おとうと",
+    "romaji": "otouto",
+    "english": "my younger brother"
+  },
+  {
+    "japanese": "かんごし",
+    "reading": "かんごし",
+    "romaji": "kangoshi",
+    "english": "nurse"
+  },
+  {
+    "japanese": "六",
+    "reading": "ろく",
+    "romaji": "roku",
+    "english": "six"
+  },
+  {
+    "japanese": "ゆうめい",
+    "reading": "ゆうめい",
+    "romaji": "yuumei",
+    "english": "famous"
+  },
+  {
+    "japanese": "だいがくせい",
+    "reading": "だいがくせい",
+    "romaji": "daigakusei",
+    "english": "college student"
+  },
+  {
+    "japanese": "むすめ",
+    "reading": "むすめ",
+    "romaji": "musume",
+    "english": "my daughter"
+  },
+  {
+    "japanese": "むすこ",
+    "reading": "むすこ",
+    "romaji": "musuko",
+    "english": "my son"
+  },
+  {
+    "japanese": "おっと",
+    "reading": "おっと",
+    "romaji": "otto",
+    "english": "my husband"
+  },
+  {
+    "japanese": "あたまがいい",
+    "reading": "あたまがいい",
+    "romaji": "atama ga ii",
+    "english": "smart"
+  },
+  {
+    "japanese": "じゃあね",
+    "reading": "じゃあね",
+    "romaji": "jaa ne",
+    "english": "bye"
+  },
+  {
+    "japanese": "またあした。",
+    "reading": "またあした",
+    "romaji": "mata ashita",
+    "english": "See you tomorrow."
+  },
+  {
+    "japanese": "さい",
+    "reading": "さい",
+    "romaji": "sai",
+    "english": "years old"
+  },
+  {
+    "japanese": "中山",
+    "reading": "なかやま",
+    "romaji": "nakayama",
+    "english": "nakayama"
+  },
+  {
+    "japanese": "田中",
+    "reading": "たなか",
+    "romaji": "tanaka",
+    "english": "Tanaka"
+  },
+  {
+    "japanese": "しろい",
+    "reading": "しろい",
+    "romaji": "shiroi",
+    "english": "white"
+  },
+  {
+    "japanese": "くうこう",
+    "reading": "くうこう",
+    "romaji": "kuukou",
+    "english": "airport"
+  },
+  {
+    "japanese": "いそがしい",
+    "reading": "いそがしい",
+    "romaji": "isogashii",
+    "english": "busy"
+  },
+  {
+    "japanese": "ラーメン",
+    "reading": "らーめん",
+    "romaji": "raamen",
+    "english": "ramen"
+  },
+  {
+    "japanese": "おんがく",
+    "reading": "おんがく",
+    "romaji": "ongaku",
+    "english": "music"
+  },
+  {
+    "japanese": "せんせい",
+    "reading": "せんせい",
+    "romaji": "sensei",
+    "english": "teacher"
+  },
+  {
+    "japanese": "かっこいい",
+    "reading": "かっこいい",
+    "romaji": "kakkoii",
+    "english": "cool"
+  },
+  {
+    "japanese": "いいえ",
+    "reading": "いいえ",
+    "romaji": "iie",
+    "english": "no"
+  },
+  {
+    "japanese": "でんわ",
+    "reading": "でんわ",
+    "romaji": "denwa",
+    "english": "telephone"
+  },
+  {
+    "japanese": "はじめまして！",
+    "reading": "はじめまして",
+    "romaji": "hajimemashite",
+    "english": "Nice to meet you!"
+  },
+  {
+    "japanese": "じしん",
+    "reading": "じしん",
+    "romaji": "jishin",
+    "english": "earthquake"
+  },
+  {
+    "japanese": "ねずみ",
+    "reading": "ねずみ",
+    "romaji": "nezumi",
+    "english": "mouse"
+  },
+  {
+    "japanese": "ざせき",
+    "reading": "ざせき",
+    "romaji": "zaseki",
+    "english": "seat"
+  },
+  {
+    "japanese": "めざまし",
+    "reading": "めざまし",
+    "romaji": "mezamashi",
+    "english": "alarm clock"
+  },
+  {
+    "japanese": "ぶし",
+    "reading": "ぶし",
+    "romaji": "bushi",
+    "english": "warrior"
+  },
+  {
+    "japanese": "しばい",
+    "reading": "しばい",
+    "romaji": "shibai",
+    "english": "play"
+  },
+  {
+    "japanese": "テレビ",
+    "reading": "てれび",
+    "romaji": "terebi",
+    "english": "TV"
+  },
+  {
+    "japanese": "バスケットボール",
+    "reading": "ばすけっとぼーる",
+    "romaji": "basukettobooru",
+    "english": "basketball"
+  },
+  {
+    "japanese": "サッカー",
+    "reading": "さっかー",
+    "romaji": "sakkaa",
+    "english": "soccer"
+  },
+  {
+    "japanese": "サッカーをします。",
+    "reading": "さっかーをします",
+    "romaji": "sakkaa o shimasu",
+    "english": "I play soccer."
+  },
+  {
+    "japanese": "ときどき",
+    "reading": "ときどき",
+    "romaji": "tokidoki",
+    "english": "sometimes"
+  },
+  {
+    "japanese": "かしゅ",
+    "reading": "かしゅ",
+    "romaji": "kashu",
+    "english": "singer"
+  },
+  {
+    "japanese": "ロック",
+    "reading": "ろっく",
+    "romaji": "rokku",
+    "english": "rock"
+  },
+  {
+    "japanese": "ジャズ",
+    "reading": "じゃず",
+    "romaji": "jazu",
+    "english": "jazz"
+  },
+  {
+    "japanese": "見ます",
+    "reading": "みます",
+    "romaji": "mimasu",
+    "english": "watch"
+  },
+  {
+    "japanese": "読みます",
+    "reading": "よみます",
+    "romaji": "yomimasu",
+    "english": "read"
+  },
+  {
+    "japanese": "おんぷ",
+    "reading": "おんぷ",
+    "romaji": "onpu",
+    "english": "music note"
+  },
+  {
+    "japanese": "コンビニ",
+    "reading": "こんびに",
+    "romaji": "konbini",
+    "english": "convenience store"
+  },
+  {
+    "japanese": "メインは何にしますか。",
+    "reading": "めいんはなににしますか",
+    "romaji": "mein wa nani ni shimasu ka",
+    "english": "What would you like for the main course?"
+  },
+  {
+    "japanese": "デザートは何にしますか。",
+    "reading": "でざーとはなににしますか",
+    "romaji": "dezaato wa nani ni shimasu ka",
+    "english": "What would you like for dessert?"
+  },
+  {
+    "japanese": "魚をおねがいします。",
+    "reading": "さかなをおねがいします",
+    "romaji": "sakana o onegai shimasu",
+    "english": "Fish, please."
+  },
+  {
+    "japanese": "クモ",
+    "reading": "くも",
+    "romaji": "kumo",
+    "english": "spider"
+  },
+  {
+    "japanese": "ナシ",
+    "reading": "なし",
+    "romaji": "nashi",
+    "english": "pear"
+  },
+  {
+    "japanese": "かぼちゃ",
+    "reading": "かぼちゃ",
+    "romaji": "kabocha",
+    "english": "pumpkin"
+  },
+  {
+    "japanese": "きゃく",
+    "reading": "きゃく",
+    "romaji": "kyaku",
+    "english": "customer"
+  },
+  {
+    "japanese": "かいしゃ",
+    "reading": "かいしゃ",
+    "romaji": "kaisha",
+    "english": "company"
+  },
+  {
+    "japanese": "こんにゃく",
+    "reading": "こんにゃく",
+    "romaji": "konnyaku",
+    "english": "konjac"
+  },
+  {
+    "japanese": "しゅみ",
+    "reading": "しゅみ",
+    "romaji": "shumi",
+    "english": "hobby"
+  },
+  {
+    "japanese": "なべ",
+    "reading": "なべ",
+    "romaji": "nabe",
+    "english": "hot pot"
+  },
+  {
+    "japanese": "たび",
+    "reading": "たび",
+    "romaji": "tabi",
+    "english": "journey"
+  },
+  {
+    "japanese": "ぶんか",
+    "reading": "ぶんか",
+    "romaji": "bunka",
+    "english": "culture"
+  },
+  {
+    "japanese": "コーヒー",
+    "reading": "こーひー",
+    "romaji": "koohii",
+    "english": "coffee"
+  },
+  {
+    "japanese": "まいあさ",
+    "reading": "まいあさ",
+    "romaji": "maiasa",
+    "english": "every morning"
+  },
+  {
+    "japanese": "あさごはん",
+    "reading": "あさごはん",
+    "romaji": "asagohan",
+    "english": "breakfast"
+  },
+  {
+    "japanese": "さいふ",
+    "reading": "さいふ",
+    "romaji": "saifu",
+    "english": "wallet"
+  },
+  {
+    "japanese": "ネクタイ",
+    "reading": "ねくたい",
+    "romaji": "nekutai",
+    "english": "necktie"
+  },
+  {
+    "japanese": "百",
+    "reading": "ひゃく",
+    "romaji": "hyaku",
+    "english": "hundred"
+  },
+  {
+    "japanese": "いくら",
+    "reading": "いくら",
+    "romaji": "ikura",
+    "english": "how much"
+  },
+  {
+    "japanese": "古い",
+    "reading": "ふるい",
+    "romaji": "furui",
+    "english": "old"
+  },
+  {
+    "japanese": "新しい",
+    "reading": "あたらしい",
+    "romaji": "atarashii",
+    "english": "new"
+  },
+  {
+    "japanese": "千",
+    "reading": "せん",
+    "romaji": "sen",
+    "english": "thousand"
+  },
+  {
+    "japanese": "レストラン",
+    "reading": "れすとらん",
+    "romaji": "resutoran",
+    "english": "restaurant"
+  },
+  {
+    "japanese": "てんぷら",
+    "reading": "てんぷら",
+    "romaji": "tenpura",
+    "english": "tempura"
+  },
+  {
+    "japanese": "水をふたつください。",
+    "reading": "みずをふたつください",
+    "romaji": "mizu o futatsu kudasai",
+    "english": "Two waters, please."
+  },
+  {
+    "japanese": "ながい",
+    "reading": "ながい",
+    "romaji": "nagai",
+    "english": "long"
+  },
+  {
+    "japanese": "サラダ",
+    "reading": "さらだ",
+    "romaji": "sarada",
+    "english": "salad"
+  },
+  {
+    "japanese": "そば",
+    "reading": "そば",
+    "romaji": "soba",
+    "english": "soba"
+  },
+  {
+    "japanese": "こうちゃ",
+    "reading": "こうちゃ",
+    "romaji": "koucha",
+    "english": "black tea"
+  },
+  {
+    "japanese": "アイスクリーム",
+    "reading": "あいすくりーむ",
+    "romaji": "aisukuriimu",
+    "english": "ice cream"
+  },
+  {
+    "japanese": "アイスコーヒー",
+    "reading": "あいすこーひー",
+    "romaji": "aisukoohii",
+    "english": "iced coffee"
+  },
+  {
+    "japanese": "半",
+    "reading": "はん",
+    "romaji": "han",
+    "english": "thirty (minutes past the hour)"
+  },
+  {
+    "japanese": "しゅうまつ",
+    "reading": "しゅうまつ",
+    "romaji": "shuumatsu",
+    "english": "weekend"
+  },
+  {
+    "japanese": "買います",
+    "reading": "かいます",
+    "romaji": "kaimasu",
+    "english": "buy"
+  },
+  {
+    "japanese": "土曜日",
+    "reading": "どようび",
+    "romaji": "doyoubi",
+    "english": "Saturday"
+  },
+  {
+    "japanese": "つくります",
+    "reading": "つくります",
+    "romaji": "tsukurimasu",
+    "english": "cook"
+  },
+  {
+    "japanese": "ねます",
+    "reading": "ねます",
+    "romaji": "nemasu",
+    "english": "go to sleep"
+  },
+  {
+    "japanese": "かれし",
+    "reading": "かれし",
+    "romaji": "kareshi",
+    "english": "my boyfriend"
+  },
+  {
+    "japanese": "いつも",
+    "reading": "いつも",
+    "romaji": "itsumo",
+    "english": "always"
+  },
+  {
+    "japanese": "かのじょ",
+    "reading": "かのじょ",
+    "romaji": "kanojo",
+    "english": "girlfriend"
+  },
+  {
+    "japanese": "あさくさえき",
+    "reading": "あさくさえき",
+    "romaji": "asakusa eki",
+    "english": "Asakusa Station"
+  },
+  {
+    "japanese": "しぶやえき",
+    "reading": "しぶやえき",
+    "romaji": "shibuya eki",
+    "english": "Shibuya Station"
+  },
+  {
+    "japanese": "四時",
+    "reading": "よじ",
+    "romaji": "yoji",
+    "english": "four o'clock"
+  },
+  {
+    "japanese": "まいしゅう",
+    "reading": "まいしゅう",
+    "romaji": "maishuu",
+    "english": "every week"
+  },
+  {
+    "japanese": "バレーボール",
+    "reading": "ばれーぼーる",
+    "romaji": "bareebooru",
+    "english": "volleyball"
+  },
+  {
+    "japanese": "バス",
+    "reading": "ばす",
+    "romaji": "basu",
+    "english": "bus"
+  },
+  {
+    "japanese": "つぎ",
+    "reading": "つぎ",
+    "romaji": "tsugi",
+    "english": "next"
+  },
+  {
+    "japanese": "かんこく",
+    "reading": "かんこく",
+    "romaji": "kankoku",
+    "english": "South Korea"
+  },
+  {
+    "japanese": "ちゅうごく",
+    "reading": "ちゅうごく",
+    "romaji": "chuugoku",
+    "english": "China"
+  },
+  {
+    "japanese": "からて",
+    "reading": "からて",
+    "romaji": "karate",
+    "english": "karate"
+  },
+  {
+    "japanese": "テニス",
+    "reading": "てにす",
+    "romaji": "tenisu",
+    "english": "tennis"
+  },
+  {
+    "japanese": "ひとりで",
+    "reading": "ひとりで",
+    "romaji": "hitori de",
+    "english": "alone"
+  },
+  {
+    "japanese": "スポーツ",
+    "reading": "すぽーつ",
+    "romaji": "supootsu",
+    "english": "sports"
+  },
+  {
+    "japanese": "じゅうどう",
+    "reading": "じゅうどう",
+    "romaji": "juudou",
+    "english": "judo"
+  },
+  {
+    "japanese": "日曜日",
+    "reading": "にちようび",
+    "romaji": "nichiyoubi",
+    "english": "Sunday"
+  },
+  {
+    "japanese": "はる",
+    "reading": "はる",
+    "romaji": "haru",
+    "english": "spring"
+  },
+  {
+    "japanese": "日",
+    "reading": "ひ",
+    "romaji": "hi",
+    "english": "sun / day"
+  },
+  {
+    "japanese": "なつ",
+    "reading": "なつ",
+    "romaji": "natsu",
+    "english": "summer"
+  },
+  {
+    "japanese": "はれ",
+    "reading": "はれ",
+    "romaji": "hare",
+    "english": "clear (weather)"
+  },
+  {
+    "japanese": "あつい",
+    "reading": "あつい",
+    "romaji": "atsui",
+    "english": "hot"
+  },
+  {
+    "japanese": "七月",
+    "reading": "しちがつ",
+    "romaji": "shichigatsu",
+    "english": "July"
+  },
+  {
+    "japanese": "れきし",
+    "reading": "れきし",
+    "romaji": "rekishi",
+    "english": "history"
+  }
 ]
